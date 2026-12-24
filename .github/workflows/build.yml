@@ -1,51 +1,171 @@
-name: Build Android APK
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقعي الشخصي</title>
+    <style>
+        /* إعدادات عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-on:
-  push:
-    branches: [ main, master ]
-  workflow_dispatch:
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+        /* الهيدر */
+        header {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 1rem 0;
+            text-align: center;
+        }
 
-      - name: Locate project
-        id: locate
-        run: |
-          ZIP=$(ls *.zip 2>/dev/null | sort -V | tail -n 1)
-          if [ -n "$ZIP" ]; then
-            unzip -o -q "$ZIP" -d extracted_app
-            ROOT=extracted_app
-          else
-            ROOT=.
-          fi
-          FOUND=$(find "$ROOT" -maxdepth 4 -name "settings.gradle.kts" | head -n 1)
-          if [ -z "$FOUND" ]; then
-            echo "::error::settings.gradle.kts not found"
-            exit 1
-          fi
-          echo "project_dir=$(dirname "$FOUND")" >> "$GITHUB_OUTPUT"
+        header h1 {
+            margin-bottom: 0.5rem;
+        }
 
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
 
-      - uses: android-actions/setup-android@v3
-        with:
-          packages: "platform-tools platforms;android-34 build-tools;34.0.0"
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
 
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
+        nav a:hover {
+            color: #f1c40f;
+        }
 
-      - name: Build Debug APK
-        working-directory: ${{ steps.locate.outputs.project_dir }}
-        run: gradle assembleDebug --no-daemon
+        /* القسم الرئيسي */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://source.unsplash.com/random/1600x900/?technology');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: RedChat-debug-apk
-          path: ${{ steps.locate.outputs.project_dir }}/app/build/outputs/apk/debug/app-debug.apk
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            background-color: #e74c3c;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+        }
+
+        /* قسم الخدمات */
+        .container {
+            width: 80%;
+            margin: auto;
+            padding: 2rem 0;
+        }
+
+        .services {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: 30%;
+            text-align: center;
+            min-width: 250px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        /* الفوتر */
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <h1>موقعي الشخصي</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#services">خدماتي</a></li>
+                <li><a href="#contact">اتصل بي</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section id="home" class="hero">
+        <div>
+            <h2>أهلاً بك في عالمي</h2>
+            <p>أقدم أفضل الحلول الإبداعية والاحترافية</p>
+            <br>
+            <a href="#contact" class="btn">تواصل معي الآن</a>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section id="services" class="container">
+        <h2 style="text-align: center; margin-bottom: 2rem;">ماذا أقدم لك؟</h2>
+        <div class="services">
+            <div class="card">
+                <h3>تصميم مواقع</h3>
+                <p>تصميم عصري متجاوب مع جميع الأجهزة وأجهزة الجوال.</p>
+            </div>
+            <div class="card">
+                <h3>تطوير برمجيات</h3>
+                <p>حلول برمجية مخصصة لتلبية احتياجات عملك.</p>
+            </div>
+            <div class="card">
+                <h3>استشارات تقنية</h3>
+                <p>نقدم لك النصيحة التقنية الصحيحة لاتخاذ القرار الصحيح.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer id="contact">
+        <p>جميع الحقوق محفوظة © 2023 - تم التصميم بواسطة RedChat</p>
+    </footer>
+
+</body>
+</html>
