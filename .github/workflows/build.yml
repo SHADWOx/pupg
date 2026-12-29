@@ -27,6 +27,21 @@ jobs:
             echo "PROJECT_DIR=build_src" >> $GITHUB_ENV
           fi
 
+      - name: Fix ic_stat.xml as plain text vector
+        run: |
+          cat << 'EOF' > "${{ env.PROJECT_DIR }}/app/src/main/res/drawable/ic_stat.xml"
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp"
+              android:height="24dp"
+              android:viewportWidth="24"
+              android:viewportHeight="24">
+              <path
+                  android:fillColor="#FFFFFFFF"
+                  android:pathData="M12,2L13,4.5C16,6 18,8.5 18,12H6C6,8.5 8,6 11,4.5ZM5,13H19V22H14.5V18A2.5,2.5 0 0,0 9.5,18V22H5Z" />
+          </vector>
+          EOF
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
