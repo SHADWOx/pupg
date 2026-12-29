@@ -27,9 +27,16 @@ jobs:
             echo "PROJECT_DIR=build_src" >> $GITHUB_ENV
           fi
 
-      - name: Fix ic_stat.xml safely
+      - name: Fix ic_stat.xml, strings.xml & shortcuts.xml
         run: |
-          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?><vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:fillColor="#FFFFFFFF" android:pathData="M12,2L13,4.5C16,6 18,8.5 18,12H6C6,8.5 8,6 11,4.5ZM5,13H19V22H14.5V18A2.5,2.5 0 0,0 9.5,18V22H5Z"/></vector>' > "${{ env.PROJECT_DIR }}/app/src/main/res/drawable/ic_stat.xml"
+          RES_DIR="${{ env.PROJECT_DIR }}/app/src/main/res"
+          mkdir -p "$RES_DIR/values" "$RES_DIR/drawable" "$RES_DIR/xml"
+
+          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?><vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:fillColor="#FFFFFFFF" android:pathData="M12,2L13,4.5C16,6 18,8.5 18,12H6C6,8.5 8,6 11,4.5ZM5,13H19V22H14.5V18A2.5,2.5 0 0,0 9.5,18V22H5Z"/></vector>' > "$RES_DIR/drawable/ic_stat.xml"
+
+          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?><resources><string name="app_name">ميقات</string><string name="sc_prayers_short">مواقيت الصلاة</string><string name="sc_prayers_long">عرض مواقيت الصلاة</string><string name="sc_tasbih_short">السبحة</string><string name="sc_tasbih_long">فتح السبحة الرقمية</string><string name="sc_qibla_short">القبلة</string><string name="sc_qibla_long">اتجاه القبلة</string><string name="sc_adhkar_short">الأذكار والأدعية</string><string name="sc_adhkar_long">أذكار الصباح والمساء والأدعية</string></resources>' > "$RES_DIR/values/strings.xml"
+
+          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?><shortcuts xmlns:android="http://schemas.android.com/apk/res/android"><shortcut android:shortcutId="prayers" android:enabled="true" android:icon="@drawable/sc_prayers" android:shortcutShortLabel="@string/sc_prayers_short" android:shortcutLongLabel="@string/sc_prayers_long"><intent android:action="android.intent.action.VIEW" android:targetPackage="com.meeqat.app" android:targetClass="com.meeqat.app.MainActivity"><extra android:name="shortcut_tab" android:value="home"/></intent></shortcut><shortcut android:shortcutId="tasbih" android:enabled="true" android:icon="@drawable/sc_tasbih" android:shortcutShortLabel="@string/sc_tasbih_short" android:shortcutLongLabel="@string/sc_tasbih_long"><intent android:action="android.intent.action.VIEW" android:targetPackage="com.meeqat.app" android:targetClass="com.meeqat.app.MainActivity"><extra android:name="shortcut_tab" android:value="tasbih"/></intent></shortcut><shortcut android:shortcutId="qibla" android:enabled="true" android:icon="@drawable/sc_qibla" android:shortcutShortLabel="@string/sc_qibla_short" android:shortcutLongLabel="@string/sc_qibla_long"><intent android:action="android.intent.action.VIEW" android:targetPackage="com.meeqat.app" android:targetClass="com.meeqat.app.MainActivity"><extra android:name="shortcut_tab" android:value="qibla"/></intent></shortcut><shortcut android:shortcutId="adhkar" android:enabled="true" android:icon="@drawable/sc_adhkar" android:shortcutShortLabel="@string/sc_adhkar_short" android:shortcutLongLabel="@string/sc_adhkar_long"><intent android:action="android.intent.action.VIEW" android:targetPackage="com.meeqat.app" android:targetClass="com.meeqat.app.MainActivity"><extra android:name="shortcut_tab" android:value="adhkar"/></intent></shortcut></shortcuts>' > "$RES_DIR/xml/shortcuts.xml"
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
